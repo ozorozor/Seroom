@@ -1,0 +1,51 @@
+<!--begin::sidebar menu-->
+{{ define "layout/partials/sidebar/_menu.html" }}
+<div class="app-sidebar-menu overflow-hidden flex-column-fluid">
+	<div
+		id="kt_app_sidebar_menu_wrapper"
+		class="app-sidebar-wrapper hover-scroll-overlay-y my-5"
+		data-kt-scroll="true"
+		data-kt-scroll-activate="true"
+		data-kt-scroll-height="auto"
+		data-kt-scroll-dependencies="#kt_app_sidebar_logo, #kt_app_sidebar_footer"
+		data-kt-scroll-wrappers="#kt_app_sidebar_menu"
+		data-kt-scroll-offset="5px"
+		data-kt-scroll-save-state="true">
+		<div
+			class="menu menu-column menu-rounded menu-sub-indention px-3"
+			id="#kt_app_sidebar_menu"
+			data-kt-menu="true"
+			data-kt-menu-expand="false">
+			<div class="menu-item">
+				<a class="menu-link" href="/dashboard">
+					<span class="menu-icon"><i class="bi bi-grid fs-3"></i></span>
+					<span class="menu-title">Dashboard</span>
+				</a>
+			</div>
+			<div class="menu-item">
+				<a class="menu-link" href="/jadwal">
+					<span class="menu-icon"><i class="bi bi-calendar-week fs-3"></i></span>
+					<span class="menu-title">Jadwal</span>
+				</a>
+			</div>
+			{{ if or (eq .CurrentUser.Role "Dosen") (eq .CurrentUser.Role "Mahasiswa") (eq .CurrentUser.Role "Admin") }}
+			<div class="menu-item">
+				<a class="menu-link" href="/jadwal/booking">
+					<span class="menu-icon"><i class="bi bi-calendar-plus fs-3"></i></span>
+					<span class="menu-title">Booking Ruang</span>
+				</a>
+			</div>
+			{{ end }}
+			{{ if eq .CurrentUser.Role "Admin" }}
+			<div class="menu-item pt-5">
+				<div class="menu-content"><span class="text-muted text-uppercase fs-8 fw-bold">Data Master</span></div>
+			</div>
+			<div class="menu-item"><a class="menu-link" href="/users"><span class="menu-title">Pengguna</span></a></div>
+			<div class="menu-item"><a class="menu-link" href="/program-studi"><span class="menu-title">Program Studi</span></a></div>
+			<div class="menu-item"><a class="menu-link" href="/jenis-kegiatan"><span class="menu-title">Jenis Kegiatan</span></a></div>
+			<div class="menu-item"><a class="menu-link" href="/ruang"><span class="menu-title">Ruang</span></a></div>
+			{{ end }}
+		</div>
+	</div>
+</div>
+{{ end }}

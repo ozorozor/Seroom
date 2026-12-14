@@ -1,0 +1,10 @@
+.git
+.gitignore
+tmp/
+*.exe
+*.log
+.DS_Store
+.vscode
+.idea
+app/.env
+app/.env_*

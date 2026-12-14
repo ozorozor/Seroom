@@ -1,0 +1,26 @@
+# ============================================================
+# Dockerfile.dev (development, hot reload) — PLACEHOLDER
+# Ubah nilai ARG sesuai kebutuhan, lalu aktifkan baris TODO.
+# ============================================================
+
+# TODO (magang): sesuaikan versi Go & port
+ARG GO_VERSION=1.24
+
+FROM golang:${GO_VERSION}-alpine AS dev
+# TODO (magang): port harus ANGKA, samakan dengan HTTP_PORT di app/.env
+ARG APP_PORT=3013
+WORKDIR /app
+
+# TODO (magang): install tool yang dibutuhkan (git, bash, dll)
+# RUN apk add --no-cache git bash
+
+# TODO (magang): install air untuk hot reload
+# RUN go install github.com/air-verse/air@latest
+
+# TODO (magang): copy go.mod & go.sum lalu download dependency
+# COPY go.mod go.sum ./
+# RUN go mod download
+
+EXPOSE ${APP_PORT}
+
+CMD ["air", "-c", ".air.toml"]

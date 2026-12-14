@@ -1,0 +1,77 @@
+<div class="d-flex flex-column flex-column-fluid">
+	<div class="app-toolbar py-3 py-lg-6">
+		<div class="app-container container-fluid d-flex flex-stack">
+			<div class="page-title d-flex flex-column justify-content-center">
+				<h1 class="page-heading text-dark fw-bold fs-3 my-0">Dashboard</h1>
+				<span class="text-muted fs-7 mt-1">Halo, {{ .CurrentUser.NamaLengkap }}. Ini kondisi ruangan hari ini.</span>
+			</div>
+			{{ if or (eq .CurrentUser.Role "Dosen") (eq .CurrentUser.Role "Mahasiswa") (eq .CurrentUser.Role "Admin") }}
+			<a href="/jadwal/booking" class="btn btn-primary">Booking ruangan</a>
+			{{ end }}
+		</div>
+	</div>
+	<div class="app-content flex-column-fluid">
+		<div class="app-container container-fluid">
+			<div class="card mb-8">
+				<div class="card-header border-0 pt-6">
+					<div class="card-title"><h2 class="fw-bold mb-0">Status ruang live</h2></div>
+				</div>
+				<div class="card-body pt-2">
+					{{ if .Live }}
+					<div class="row g-5">
+						{{ range .Live }}
+						<div class="col-sm-6 col-xl-3">
+							<div class="border border-gray-300 border-dashed rounded p-5 h-100">
+								<div class="d-flex justify-content-between align-items-start">
+									<div>
+										<div class="fw-bold fs-5 text-gray-800">{{ .NamaRuang }}</div>
+										<div class="text-muted fs-7">{{ .Gedung }}{{ if .Lantai }}, lantai {{ .Lantai }}{{ end }}</div>
+									</div>
+									<span class="badge {{ if eq .StatusSekarang "Terpakai" }}badge-light-danger{{ else }}badge-light-success{{ end }}">{{ .StatusSekarang }}</span>
+								</div>
+								{{ if eq .StatusSekarang "Terpakai" }}
+								<div class="mt-4 fw-semibold">{{ .NamaKegiatan }}</div>
+								<div class="text-muted fs-7">{{ formatDateTime .WaktuMulai }} – {{ formatDateTime .WaktuSelesai }}</div>
+								{{ end }}
+							</div>
+						</div>
+						{{ end }}
+					</div>
+					{{ else }}
+					<div class="text-muted">Belum ada ruang aktif.</div>
+					{{ end }}
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-header border-0 pt-6">
+					<div class="card-title"><h2 class="fw-bold mb-0">Ruangan terpakai hari ini</h2></div>
+				</div>
+				<div class="card-body py-4">
+					<div class="table-responsive">
+						<table class="table align-middle table-row-dashed fs-6 gy-5">
+							<thead>
+								<tr class="text-start text-muted fw-bold fs-7 text-uppercase">
+									<th>Ruang</th><th>Kegiatan</th><th>Jenis</th><th>Peminjam</th><th>Waktu</th>
+								</tr>
+							</thead>
+							<tbody class="text-gray-700 fw-semibold">
+								{{ range .Today }}
+								<tr>
+									<td>{{ .NamaRuang }}</td>
+									<td>{{ .NamaKegiatan }}</td>
+									<td>{{ .NamaJenisKegiatan }}</td>
+									<td>{{ .Peminjam }}</td>
+									<td>{{ formatDateTime .WaktuMulai }} – {{ formatDateTime .WaktuSelesai }}</td>
+								</tr>
+								{{ else }}
+								<tr><td colspan="5" class="text-center text-muted py-10">Belum ada jadwal terpakai hari ini.</td></tr>
+								{{ end }}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

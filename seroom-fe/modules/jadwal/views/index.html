@@ -1,0 +1,45 @@
+<div class="app-toolbar py-3 py-lg-6">
+	<div class="app-container container-fluid d-flex justify-content-between align-items-center">
+		<h1 class="page-heading text-dark fw-bold fs-3 my-0">Jadwal Ruangan</h1>
+		{{ if or (eq .CurrentUser.Role "Admin") (eq .CurrentUser.Role "Dosen") (eq .CurrentUser.Role "Mahasiswa") }}
+		<a href="/jadwal/booking" class="btn btn-primary">Booking ruangan</a>
+		{{ end }}
+	</div>
+</div>
+<div class="app-content flex-column-fluid">
+	<div class="app-container container-fluid">
+		{{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+		{{ if .Success }}<div class="alert alert-success">{{ .Success }}</div>{{ end }}
+		<div class="card">
+			<div class="card-header"><h2 class="card-title fw-bold">Semua jadwal</h2></div>
+			<div class="card-body table-responsive">
+				<table class="table align-middle table-row-dashed">
+					<thead><tr><th>Waktu</th><th>Ruang</th><th>Kegiatan</th><th>Peminjam</th><th>Status</th><th>Aksi</th></tr></thead>
+					<tbody>
+						{{ range .Rows }}
+						<tr>
+							<td>{{ formatDateTime .WaktuMulai }}<br /><span class="text-muted">s/d {{ formatDateTime .WaktuSelesai }}</span></td>
+							<td>{{ .NamaRuang }}</td>
+							<td><div class="fw-bold">{{ .NamaKegiatan }}</div><div class="text-muted fs-7">{{ .NamaJenisKegiatan }}</div></td>
+							<td>{{ .Peminjam }}</td>
+							<td>{{ .Status }}{{ if .AlasanPembatalan }}<div class="text-muted fs-7">{{ .AlasanPembatalan }}</div>{{ end }}</td>
+							<td>
+								{{ if eq .Status "Disetujui" }}
+									{{ if or (eq $.CurrentUser.Role "Admin") (eq $.CurrentUser.Role "Staff") (and (or (eq $.CurrentUser.Role "Dosen") (eq $.CurrentUser.Role "Mahasiswa")) (eq $.CurrentUser.ID .IDUserPeminjam)) }}
+									<form method="post" action="/jadwal/{{ .ID }}/batal" class="d-flex gap-2">
+										<input class="form-control form-control-sm" name="alasan_pembatalan" placeholder="Alasan wajib diisi" required />
+										<button class="btn btn-sm btn-light-danger" type="submit">Batalkan</button>
+									</form>
+									{{ end }}
+								{{ end }}
+							</td>
+						</tr>
+						{{ else }}
+						<tr><td colspan="6" class="text-center text-muted py-8">Belum ada jadwal.</td></tr>
+						{{ end }}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

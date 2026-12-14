@@ -1,0 +1,22 @@
+/* === custom.css === */
+
+/* Warna normal tombol Metronic-style */
+.btn.btn-primary {
+  background-color: #009EF7 !important; /* Biru utama Metronic */
+  border-color: #009EF7 !important;
+  color: #fff !important; /* teks putih */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Warna saat hover, fokus, atau aktif */
+.btn.btn-primary:hover,
+.btn.btn-primary:focus,
+.btn.btn-primary:active,
+.btn.btn-primary:hover:not(.btn-active),
+.btn.btn-primary:focus:not(.btn-active),
+.btn.btn-primary:not(.btn-active):not(.show):hover {
+  background-color: #006EDC !important; /* Biru hover khas Metronic */
+  border-color: #006EDC !important;
+  color: #fff !important;
+  box-shadow: 0 0 8px rgba(0, 158, 247, 0.4) !important;
+}

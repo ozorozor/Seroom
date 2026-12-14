@@ -1,0 +1,22 @@
+{
+  // ❌ Matikan validasi yang ganggu di file HTML
+  "html.validate.scripts": false,
+  "html.validate.styles": false,
+  // ✅ Tetap gunakan HTML sebagai mode utama untuk *.html
+  // (hapus/abaikan "gotemplate" agar syntax HTML tetap muncul)
+  // ✅ Format otomatis saat save
+  "editor.formatOnSave": false,
+  // ✅ ESLint (kalau pakai JS)
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    {
+      "language": "html",
+      "autoFix": true
+    }
+  ],
+  // ✅ Matikan rule HTMLHint "doctype-first"
+  "htmlhint.options": {
+    "doctype-first": false
+  }
+}

@@ -1,0 +1,11 @@
+tmp/
+.DS_Store
+App
+*.exe
+node_modules/
+vendor/
+
+# Rahasia: JANGAN di-commit. Salin dari app/.env.example
+app/.env
+app/.env_*
+!app/.env.example

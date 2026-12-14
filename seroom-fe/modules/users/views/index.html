@@ -1,0 +1,54 @@
+<div class="app-toolbar py-3 py-lg-6"><div class="app-container container-fluid"><h1 class="page-heading text-dark fw-bold fs-3 my-0">Pengguna</h1></div></div>
+<div class="app-content flex-column-fluid">
+	<div class="app-container container-fluid">
+		{{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+		{{ if .Success }}<div class="alert alert-success">{{ .Success }}</div>{{ end }}
+		<div class="card mb-8">
+			<div class="card-header"><h2 class="card-title fw-bold">Buat akun</h2></div>
+			<div class="card-body">
+				<form method="post" action="/users/simpan" class="row g-4 align-items-end">
+					<div class="col-md-2"><label class="form-label">Username</label><input class="form-control" name="username" maxlength="50" required /></div>
+					<div class="col-md-2"><label class="form-label">Password</label><input class="form-control" type="password" name="password" minlength="8" maxlength="72" required /></div>
+					<div class="col-md-3"><label class="form-label">Nama lengkap</label><input class="form-control" name="nama_lengkap" maxlength="150" required /></div>
+					<div class="col-md-2"><label class="form-label">Email</label><input class="form-control" type="email" name="email" /></div>
+					<div class="col-md-1"><label class="form-label">No. HP</label><input class="form-control" name="no_hp" /></div>
+					<div class="col-md-2"><label class="form-label">Role</label><select class="form-select" name="role"><option>Mahasiswa</option><option>Dosen</option><option>Staff</option><option>Admin</option></select></div>
+					<div class="col-12"><button class="btn btn-primary" type="submit">Buat akun</button></div>
+				</form>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header"><h2 class="card-title fw-bold">Daftar akun aktif</h2></div>
+			<div class="card-body table-responsive">
+				<table class="table align-middle table-row-dashed">
+					<thead><tr><th>Nama</th><th>Username</th><th>Email</th><th>Role</th><th></th></tr></thead>
+					<tbody>
+						{{ range .Users }}
+						<tr>
+							<td><input form="user-{{ .ID }}" class="form-control form-control-sm" name="nama_lengkap" value="{{ .NamaLengkap }}" required /></td>
+							<td><input form="user-{{ .ID }}" class="form-control form-control-sm" name="username" value="{{ .Username }}" required /></td>
+							<td>
+								<input form="user-{{ .ID }}" class="form-control form-control-sm mb-2" name="email" type="email" value="{{ .Email }}" />
+								<input form="user-{{ .ID }}" class="form-control form-control-sm" name="no_hp" value="{{ .NoHP }}" placeholder="No. HP" />
+							</td>
+							<td>
+								<select form="user-{{ .ID }}" class="form-select form-select-sm" name="role">
+									<option value="Admin" {{ if eq .Role "Admin" }}selected{{ end }}>Admin</option>
+									<option value="Staff" {{ if eq .Role "Staff" }}selected{{ end }}>Staff</option>
+									<option value="Dosen" {{ if eq .Role "Dosen" }}selected{{ end }}>Dosen</option>
+									<option value="Mahasiswa" {{ if eq .Role "Mahasiswa" }}selected{{ end }}>Mahasiswa</option>
+								</select>
+								<input form="user-{{ .ID }}" class="form-control form-control-sm mt-2" type="password" name="password" minlength="8" maxlength="72" placeholder="Password baru (opsional)" />
+							</td>
+							<td class="d-flex gap-2">
+								<form id="user-{{ .ID }}" method="post" action="/users/simpan"><input type="hidden" name="id" value="{{ .ID }}" /><button class="btn btn-sm btn-light-primary" type="submit">Simpan</button></form>
+								<form method="post" action="/users/{{ .ID }}/hapus" onsubmit="return confirm('Nonaktifkan akun ini?')"><button class="btn btn-sm btn-light-danger" type="submit">Nonaktifkan</button></form>
+							</td>
+						</tr>
+						{{ else }}<tr><td colspan="5" class="text-center text-muted py-8">Belum ada akun.</td></tr>{{ end }}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

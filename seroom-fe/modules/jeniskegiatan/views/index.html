@@ -1,0 +1,40 @@
+<div class="app-toolbar py-3 py-lg-6"><div class="app-container container-fluid"><h1 class="page-heading text-dark fw-bold fs-3 my-0">Jenis Kegiatan</h1></div></div>
+<div class="app-content flex-column-fluid">
+	<div class="app-container container-fluid">
+		{{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+		{{ if .Success }}<div class="alert alert-success">{{ .Success }}</div>{{ end }}
+		<div class="card mb-8">
+			<div class="card-header"><h2 class="card-title fw-bold">Tambah jenis kegiatan</h2></div>
+			<div class="card-body">
+				<form method="post" action="/jenis-kegiatan/simpan" class="row g-4 align-items-end">
+					<div class="col-md-4"><label class="form-label">Nama</label><input class="form-control" name="nama_jenis_kegiatan" maxlength="100" required /></div>
+					<div class="col-md-6"><label class="form-label">Deskripsi</label><input class="form-control" name="deskripsi" /></div>
+					<div class="col-md-2"><button class="btn btn-primary" type="submit">Tambah</button></div>
+				</form>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header"><h2 class="card-title fw-bold">Daftar jenis kegiatan</h2></div>
+			<div class="card-body table-responsive">
+				<table class="table align-middle table-row-dashed">
+					<thead><tr><th>Nama</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+					<tbody>
+						{{ range .Rows }}
+						<tr>
+							<td><input form="jenis-{{ .ID }}" class="form-control form-control-sm" name="nama_jenis_kegiatan" value="{{ .Nama }}" required /></td>
+							<td><input form="jenis-{{ .ID }}" class="form-control form-control-sm" name="deskripsi" value="{{ .Deskripsi }}" /></td>
+							<td class="d-flex gap-2">
+									<form id="jenis-{{ .ID }}" method="post" action="/jenis-kegiatan/simpan">
+										<input type="hidden" name="id" value="{{ .ID }}" />
+										<button class="btn btn-sm btn-light-primary" type="submit">Simpan</button>
+									</form>
+									<form method="post" action="/jenis-kegiatan/{{ .ID }}/hapus" onsubmit="return confirm('Nonaktifkan jenis kegiatan ini?')"><button class="btn btn-sm btn-light-danger" type="submit">Nonaktifkan</button></form>
+							</td>
+						</tr>
+						{{ else }}<tr><td colspan="3" class="text-center text-muted py-8">Belum ada jenis kegiatan.</td></tr>{{ end }}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

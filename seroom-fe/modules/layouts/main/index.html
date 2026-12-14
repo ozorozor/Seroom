@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!--
+Author: Keenthemes
+Product Name: MetronicProduct Version: 8.2.9
+Purchase: https://1.envato.market/Vm7VRE
+Website: http://www.keenthemes.com
+Contact: support@keenthemes.com
+Follow: www.twitter.com/keenthemes
+Dribbble: www.dribbble.com/keenthemes
+Like: www.facebook.com/keenthemes
+License: For each use you must have a valid license purchased only from above link in order to legally use the theme for your project.
+-->
+<script>
+	function getCookie(name) {
+		const value = `; ${document.cookie}`;
+		const parts = value.split(`; ${name}=`);
+		if (parts.length === 2) return parts.pop().split(";").shift();
+	}
+</script>
+
+<script>
+	function formatDate(dateString) {
+		let dateObj = new Date(dateString);
+
+		// Mendapatkan hari, bulan, tahun, jam, menit
+		let day = ("0" + dateObj.getDate()).slice(-2);
+		let month = ("0" + (dateObj.getMonth() + 1)).slice(-2); // Bulan dimulai dari 0
+		let year = dateObj.getFullYear();
+		let hours = ("0" + dateObj.getHours()).slice(-2);
+		let minutes = ("0" + dateObj.getMinutes()).slice(-2);
+
+		// Mengembalikan string dalam format "dd/mm/yyyy jam:menit"
+		return `${day}/${month}/${year} ${hours}:${minutes}`;
+	}
+</script>
+
+<html lang="en">
+	<!--begin::Head-->
+	<head>
+		<base href="/" />
+		<title>
+			{{ if .Title }}{{ .Title }} - {{ end }}Seroom
+		</title>
+		<meta charset="utf-8" />
+		<meta
+			name="description"
+			content="
+            The most advanced Tailwind CSS & Bootstrap 5 Admin Theme with 40 unique prebuilt layouts on Themeforest trusted by 100,000 beginners and professionals. Multi-demo,
+            Dark Mode, RTL support and complete React, Angular, Vue, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js, Node.js, Flask, Symfony & Laravel versions.
+            Grab your copy now and get life-time updates for free.
+        " />
+		<meta
+			name="keywords"
+			content="
+            tailwind, tailwindcss, metronic, bootstrap, bootstrap 5, angular, VueJs, React, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js,
+            Node.js, Flask, Symfony & Laravel starter kits, admin themes, web design, figma, web development, free templates,
+            free admin themes, bootstrap theme, bootstrap template, bootstrap dashboard, bootstrap dak mode, bootstrap button,
+            bootstrap datepicker, bootstrap timepicker, fullcalendar, datatables, flaticon
+        " />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:type" content="article" />
+		<meta
+			property="og:title"
+			content="Metronic - The World's #1 Selling Tailwind CSS & Bootstrap Admin Template by KeenThemes" />
+		<meta property="og:url" content="https://keenthemes.com/metronic" />
+		<meta property="og:site_name" content="Metronic by Keenthemes" />
+		<link rel="canonical" href="http://preview.keenthemes.com?page=index" />
+		<link rel="shortcut icon" href="assets/media/logos/unissula1.png" />
+		<!--begin::Fonts(mandatory for all pages)-->
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+		<!--end::Fonts-->
+		<!--begin::Vendor Stylesheets(used for this page only)-->
+		<link
+			href="assets/plugins/custom/fullcalendar/fullcalendar.bundle.css"
+			rel="stylesheet"
+			type="text/css" />
+		<link
+			href="assets/plugins/custom/datatables/datatables.bundle.css"
+			rel="stylesheet"
+			type="text/css" />
+		<!--end::Vendor Stylesheets-->
+		<!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
+		<link
+			href="assets/plugins/global/plugins.bundle.css"
+			rel="stylesheet"
+			type="text/css" />
+		<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+		<!--end::Global Stylesheets Bundle-->
+		<!--datatable -->
+		{{/*
+		<link
+			rel="stylesheet"
+			href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+		*/}}
+
+		<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+
+		{{/*
+		<script src=" https://cdn.jsdelivr.net/npm/virtual-select-plugin@1.0.46/dist/virtual-select.min.js "></script>
+		<link
+			href=" https://cdn.jsdelivr.net/npm/virtual-select-plugin@1.0.46/dist/virtual-select.min.css "
+			rel="stylesheet" />
+		*/}}
+
+		<link
+			rel="stylesheet"
+			href="assets/plugins/custom/virtualselect/virtual-select.min.css" />
+
+		<script src="assets/plugins/custom/virtualselect/virtual-select.min.js"></script>
+
+		<link
+			rel="stylesheet"
+			href="assets/plugins/custom/virtualselect/tooltip.min.css" />
+
+		<script src="assets/plugins/custom/virtualselect/tooltip.min.js"></script>
+
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+		<script>
+			// Frame-busting to prevent site from being loaded within a frame without permission (click-jacking)
+			if (window.top != window.self) {
+				window.top.location.replace(window.self.location.href);
+			}
+		</script>
+	</head>
+	<!--end::Head-->
+	<script>
+		var hostUrl = "assets/";
+	</script>
+	<!--begin::Global Javascript Bundle(mandatory for all pages)-->
+	<script src="assets/plugins/global/plugins.bundle.js"></script>
+	<script src="assets/js/scripts.bundle.js"></script>
+	<!--end::Global Javascript Bundle-->
+	<!--begin::Vendors Javascript(used for this page only)-->
+	<script src="assets/plugins/custom/fullcalendar/fullcalendar.bundle.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/radar.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/geodata/continentsLow.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/geodata/usaLow.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/geodata/worldTimeZonesLow.js"></script>
+	<script src="https://cdn.amcharts.com/lib/5/geodata/worldTimeZoneAreasLow.js"></script>
+
+	<script src="assets/plugins/custom/datatables/datatables.bundle.js"></script>
+
+	<!--end::Vendors Javascript-->
+	<!--begin::Custom Javascript(used for this page only)-->
+	<script src="assets/js/widgets.bundle.js"></script>
+	<script src="assets/js/custom/widgets.js"></script>
+	<script src="assets/js/custom/apps/chat/chat.js"></script>
+	<script src="assets/js/custom/utilities/modals/upgrade-plan.js"></script>
+	<script src="assets/js/custom/utilities/modals/create-app.js"></script>
+	<script src="assets/js/custom/utilities/modals/new-target.js"></script>
+	<script src="assets/js/custom/utilities/modals/users-search.js"></script>
+	<!--begin::Body-->
+	<body
+		id="kt_app_body"
+		data-kt-app-layout="light-sidebar"
+		data-kt-app-header-fixed="true"
+		data-kt-app-header-fixed-mobile="true"
+		data-kt-app-sidebar-enabled="true"
+		data-kt-app-sidebar-fixed="true"
+		data-kt-app-sidebar-hoverable="true"
+		data-kt-app-sidebar-push-header="true"
+		data-kt-app-sidebar-push-toolbar="true"
+		data-kt-app-sidebar-push-footer="true"
+		data-kt-app-toolbar-enabled="true"
+		class="app-default">
+		{{ template "partials/theme-mode/_init.html" . }} {{ template
+		"layout/_default.html" . }} {{ template "partials/_scrolltop.html" . }}
+		<!--begin::Modals-->
+		{{ template "partials/modals/_upgrade-plan.html" . }} {{ template
+		"partials/modals/create-app/_main.html" . }} {{ template
+		"partials/modals/_new-target.html" . }} {{ template
+		"partials/modals/_view-users.html" . }} {{ template
+		"partials/modals/users-search/_main.html" . }} {{ template
+		"partials/modals/_invite-friends.html" . }}{{ template
+		"partials/modals/_modal.html" . }}
+		<!--end::Modals-->
+		<!--begin::Javascript-->
+
+		{{/*
+		<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+		*/}}
+		<!--end::Custom Javascript-->
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>
+
+<script type="text/javascript">
+	// Fungsi ambil cookie
+
+	$(document).ready(function () {
+		// number only
+		$(".numberonly").keypress(function (e) {
+			var charCode = e.which ? e.which : event.keyCode;
+			if (String.fromCharCode(charCode).match(/[^0-9]/g)) return false;
+		});
+	});
+</script>
+
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+		// Pesan flash bisa memuat input user: tampilkan sebagai teks, bukan HTML (cegah XSS).
+		toastr.options.escapeHtml = true;
+
+		let errorMsg = getCookie("flash_error");
+		let successMsg = getCookie("flash_success");
+
+		if (errorMsg) {
+			toastr.error(errorMsg);
+			document.cookie =
+				"flash_error=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+		}
+
+		if (successMsg) {
+			toastr.success(successMsg);
+			document.cookie =
+				"flash_success=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+		}
+	});
+
+	function getCookie(name) {
+		let match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+		return match ? match[2] : null;
+	}
+</script>
+<script>
+	document.addEventListener("htmx:beforeRequest", function (event) {
+		Swal.fire({
+			title: "Mohon Tunggu !",
+			html: "Data Sedang Diproses",
+			timerProgressBar: true,
+			allowOutsideClick: false,
+			didOpen: () => {
+				Swal.showLoading();
+			},
+		});
+	});
+
+	function loading() {
+		Swal.fire({
+			title: "Mohon Tunggu !",
+			html: "Data Sedang Diproses",
+			timerProgressBar: true,
+			allowOutsideClick: false,
+			didOpen: () => {
+				Swal.showLoading();
+			},
+		});
+	}
+	function finish() {
+		setTimeout(() => {
+			swal.close();
+		}, 1000);
+	}
+
+	document.addEventListener("htmx:afterRequest", function (event) {
+		let response = event.detail.xhr.response;
+		let contentType = event.detail.xhr.getResponseHeader("Content-Type") || "";
+		if (event.detail.successful) {
+			if (!contentType.includes("application/json")) {
+				setTimeout(() => Swal.close(), 400);
+			}
+		} else {
+			// Jika request gagal (status 400 atau lainnya)
+			let errorMessage = "Terjadi kesalahan!";
+			try {
+				let data = JSON.parse(response);
+				let errorData = data.data;
+				if (errorData && typeof errorData === "object" && Object.keys(errorData).length > 0) {
+					// Error validasi per kolom: {nama_kolom: pesan}
+					let errorList = Object.entries(errorData)
+						.map(([key, value]) => `<li><b>${key}:</b> ${value}</li>`)
+						.join("");
+
+					errorMessage = `<ul style='text-align:left;'>${errorList}</ul>`;
+				} else if (data.message) {
+					// Error lain dari service (403, 404, 409, ...)
+					errorMessage = data.message;
+				}
+			} catch (e) {
+				console.error("Error parsing JSON:", e);
+			}
+
+			Swal.fire({
+				title: "Error!",
+				html: errorMessage, // Menggunakan HTML agar daftar ditampilkan dengan baik
+				icon: "error",
+			});
+		}
+	});
+</script>
+<script>
+	// TODO (magang): tampilkan data user yang login (nama, email, avatar)
+	// ke elemen .nama / .email / .avatar setelah fitur auth dibuat.
+</script>

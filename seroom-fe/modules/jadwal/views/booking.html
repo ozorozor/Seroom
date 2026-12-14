@@ -1,0 +1,28 @@
+<div class="app-toolbar py-3 py-lg-6"><div class="app-container container-fluid"><h1 class="page-heading text-dark fw-bold fs-3 my-0">Booking Ruangan</h1></div></div>
+<div class="app-content flex-column-fluid">
+	<div class="app-container container-fluid">
+		{{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+		<div class="card">
+			<div class="card-header"><h2 class="card-title fw-bold">Detail kegiatan</h2></div>
+			<div class="card-body">
+				<form method="post" action="/jadwal/booking" class="row g-5">
+					<div class="col-md-6"><label class="form-label">Nama kegiatan</label><input class="form-control" name="nama_kegiatan" maxlength="150" required /></div>
+					<div class="col-md-6"><label class="form-label">Jenis kegiatan</label><select class="form-select" name="id_jenis_kegiatan" required><option value="">Pilih jenis</option>{{ range .Kinds }}<option value="{{ .ID }}">{{ .Nama }}</option>{{ end }}</select></div>
+					<div class="col-md-6"><label class="form-label">Ruang</label><select class="form-select" name="id_ruang" required><option value="">Pilih ruang aktif</option>{{ range .Rooms }}{{ if eq .Status "Aktif" }}<option value="{{ .ID }}">{{ .Nama }} ({{ .Gedung }}){{ if .Kapasitas }} — kapasitas {{ .Kapasitas }}{{ end }}</option>{{ end }}{{ end }}</select></div>
+					<div class="col-md-6"><label class="form-label">Program studi (opsional)</label><select class="form-select" name="id_prodi"><option value="">- Tidak ditentukan -</option>{{ range .Prodi }}<option value="{{ .ID }}">{{ .Nama }}</option>{{ end }}</select></div>
+					<div class="col-md-6"><label class="form-label">Waktu mulai</label><input class="form-control" type="datetime-local" name="waktu_mulai" required /></div>
+					<div class="col-md-6"><label class="form-label">Waktu selesai</label><input class="form-control" type="datetime-local" name="waktu_selesai" required /></div>
+					<div class="col-md-4"><label class="form-label">Jumlah peserta</label><input class="form-control" type="number" min="0" name="jumlah_peserta" /></div>
+					{{ if eq .CurrentUser.Role "Admin" }}
+					<div class="col-md-4"><label class="form-label">Jenis peminjam</label><select class="form-select" name="jenis_peminjam"><option>Unit Kerja</option><option>Eksternal</option></select></div>
+					<div class="col-md-4"><label class="form-label">Nama peminjam</label><input class="form-control" name="peminjam" required /></div>
+					<div class="col-md-4"><label class="form-label">No. HP peminjam</label><input class="form-control" name="no_hp_peminjam" /></div>
+					{{ end }}
+					<div class="col-12"><label class="form-label">Deskripsi (opsional)</label><textarea class="form-control" rows="3" name="deskripsi"></textarea></div>
+					<div class="col-12 d-flex gap-3"><button class="btn btn-primary" type="submit">Simpan booking</button><a class="btn btn-light" href="/jadwal">Kembali</a></div>
+				</form>
+			</div>
+		</div>
+		<p class="text-muted mt-4">Booking yang tidak bentrok langsung berstatus Disetujui.</p>
+	</div>
+</div>

@@ -1,0 +1,39 @@
+# Git
+.git
+.gitignore
+
+# Build artifacts
+*.out
+*.exe
+*.log
+*.tmp
+*.swp
+*.DS_Store
+
+# Binaries
+App
+
+# Node / Frontend (kalau ada)
+node_modules
+dist
+build
+
+# IDE / Editor
+.vscode
+.idea
+*.iml
+
+# Docker sendiri
+Dockerfile
+Dockerfile.dev
+docker-compose*.yml
+docker-compose.dev.yml
+
+
+# Config dev/test
+.env.local
+.env.dev
+.env.test
+# Rahasia
+app/.env
+app/.env_*

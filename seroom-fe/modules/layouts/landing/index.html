@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+		<!-- SEO Meta Tags -->
+		<meta
+			name="description"
+			content="Pavo is a mobile app Tailwind CSS HTML template created to help you present benefits, features and information about mobile apps in order to convince visitors to download them" />
+		<meta name="author" content="Your name" />
+
+		<!-- OG Meta Tags to improve the way the post looks when you share the page on Facebook, Twitter, LinkedIn -->
+		<meta property="og:site_name" content="" />
+		<!-- website name -->
+		<meta property="og:site" content="" />
+		<!-- website link -->
+		<meta property="og:title" content="" />
+		<!-- title shown in the actual shared post -->
+		<meta property="og:description" content="" />
+		<!-- description shown in the actual shared post -->
+		<meta property="og:image" content="" />
+		<!-- image link, make sure it's jpg -->
+		<meta property="og:url" content="" />
+		<!-- where do you want your post to link to -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<!-- to have large image post format in Twitter -->
+
+		<!-- Webpage Title -->
+		<title>{{ .Title }}</title>
+
+		<!-- Styles -->
+		<link rel="preconnect" href="https://fonts.gstatic.com" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+			rel="stylesheet" />
+		<link href="landing/css/fontawesome-all.css" rel="stylesheet" />
+		<link
+			href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css"
+			rel="stylesheet" />
+		<link href="landing/css/swiper.css" rel="stylesheet" />
+		<link href="landing/css/magnific-popup.css" rel="stylesheet" />
+		<link href="landing/css/styles.css" rel="stylesheet" />
+
+		<!-- Favicon  -->
+		<link rel="icon" href="landing/images/logo_farmasi.png" />
+	</head>
+	<body data-spy="scroll" data-target=".fixed-top">
+		<!-- Navigation -->
+		<nav class="navbar fixed-top">
+			<div
+				class="container sm:px-4 lg:px-8 flex flex-wrap items-center justify-between lg:flex-nowrap">
+				<!-- Text Logo - Use this if you don't have a graphic logo -->
+				<!-- <a class="text-gray-800 font-semibold text-3xl leading-4 no-underline page-scroll" href="index.html">Pavo</a> -->
+
+				<!-- Image Logo -->
+				<a
+					class="inline-block mr-4 py-0.5 text-xl whitespace-nowrap hover:no-underline focus:no-underline"
+					href="index.html">
+					<img
+						src="landing/images/logo_farmasi.png"
+						alt="alternative"
+						class="h-16" />
+				</a>
+
+				<button
+					class="background-transparent rounded text-xl leading-none hover:no-underline focus:no-underline lg:hidden lg:text-gray-400"
+					type="button"
+					data-toggle="offcanvas">
+					<span
+						class="navbar-toggler-icon inline-block w-8 h-8 align-middle"></span>
+				</button>
+
+				<div
+					class="navbar-collapse offcanvas-collapse lg:flex lg:flex-grow lg:items-center"
+					id="navbarsExampleDefault">
+					<ul
+						class="pl-0 mt-3 mb-2 ml-auto flex flex-col list-none lg:mt-0 lg:mb-0 lg:flex-row">
+						<li>
+							<a class="nav-link page-scroll active" href="#header"
+								>Home <span class="sr-only">(current)</span></a
+							>
+						</li>
+						<li>
+							<a class="nav-link page-scroll" href="/login">Masuk</a>
+						</li>
+					</ul>
+					<span class="block lg:ml-3.5">
+						<a class="no-underline" href="#your-link">
+							<i
+								class="fab fa-apple text-indigo-600 hover:text-pink-500 text-xl transition-all duration-200 mr-1.5"></i>
+						</a>
+						<a class="no-underline" href="#your-link">
+							<i
+								class="fab fa-android text-indigo-600 hover:text-pink-500 text-xl transition-all duration-200"></i>
+						</a>
+					</span>
+				</div>
+				<!-- end of navbar-collapse -->
+			</div>
+			<!-- end of container -->
+		</nav>
+		<!-- end of navbar -->
+		<!-- end of navigation -->
+
+		<!-- Header -->
+		<header
+			id="header"
+			class="header py-28 text-center md:pt-36 lg:text-left xl:pt-44 xl:pb-32">
+			<div class="container px-4 sm:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
+				<div class="mb-16 lg:mt-32 xl:mt-40 xl:mr-12">
+					<h1 class="h1-large mb-5">
+						Se-Room — Smart Room Scheduling & Management
+					</h1>
+					<p class="p-large mb-8">
+						Se-Room adalah sistem inovatif untuk mengelola dan menjadwalkan
+						ruangan secara digital. Dengan Se-Room, proses pemesanan, pemantauan,
+						dan pengaturan penggunaan ruang menjadi lebih efisien, terorganisir,
+						dan mudah diakses kapan saja.
+					</p>
+				</div>
+				<div class="xl:text-right">
+					<img
+						class="inline"
+						src="landing/images/header-smartphone.png"
+						alt="Se-Room" />
+				</div>
+			</div>
+
+			<!-- end of container -->
+		</header>
+		<!-- end of header -->
+		<!-- end of header -->
+
+		<!-- Introduction -->
+		<div class="pt-4 pb-14 text-center">
+			<div class="container px-4 sm:px-8 xl:px-4">
+				<p
+					class="mb-4 text-gray-800 text-3xl leading-10 lg:max-w-5xl lg:mx-auto">
+					Pesan ruang kegiatan dengan cepat. Jadwal langsung disetujui jika ruang tersedia,
+					dan status penggunaan ruang dapat dipantau secara langsung.
+				</p>
+			</div>
+			<!-- end of container -->
+		</div>
+		<!-- end of introduction -->
+
+		<!-- Features -->
+		<div id="features" class="cards-1">
+			<div class="container px-4 sm:px-8 xl:px-4">
+				<!-- Card -->
+				<div class="card">
+					<div class="card-image">
+						<img src="landing/images/features-icon-1.svg" alt="alternative" />
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Integrasi Platform</h5>
+						<p class="mb-4">
+							Informasi jadwal ruangan tersimpan rapi dan mudah diakses.
+						</p>
+					</div>
+				</div>
+				<!-- end of card -->
+
+				<!-- Card -->
+				<div class="card">
+					<div class="card-image">
+						<img src="landing/images/features-icon-2.svg" alt="alternative" />
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Ringan dan Efisien</h5>
+						<p class="mb-4">
+							Cek ketersediaan ruang sebelum mengirim booking.
+						</p>
+					</div>
+				</div>
+				<!-- end of card -->
+
+				<!-- Card -->
+				<div class="card">
+					<div class="card-image">
+						<img src="landing/images/features-icon-3.svg" alt="alternative" />
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Kinerja Unggul</h5>
+						<p class="mb-4">
+							Booking yang tidak bentrok langsung berstatus Disetujui.
+						</p>
+					</div>
+				</div>
+				<!-- end of card -->
+
+				<!-- Card -->
+				<div class="card">
+					<div class="card-image">
+						<img src="landing/images/features-icon-4.svg" alt="alternative" />
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Dukungan Banyak Bahasa</h5>
+						<p class="mb-4">
+							Hak akses dibedakan untuk Admin, Staff, Dosen, dan Mahasiswa.
+						</p>
+					</div>
+				</div>
+				<!-- end of card -->
+
+				<!-- Card -->
+				<div class="card">
+					<div class="card-image">
+						<img src="landing/images/features-icon-5.svg" alt="alternative" />
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Update Gratis</h5>
+						<p class="mb-4">
+							Jadwal yang sudah lewat otomatis ditandai Selesai.
+						</p>
+					</div>
+				</div>
+				<!-- end of card -->
+
+				<!-- Card -->
+				<div class="card">
+					<div class="card-image">
+						<img src="landing/images/features-icon-6.svg" alt="alternative" />
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Komunitas Dukungan</h5>
+						<p class="mb-4">
+							Admin mengelola ruang, jenis kegiatan, program studi, dan akun pengguna.
+						</p>
+					</div>
+				</div>
+				<!-- end of card -->
+			</div>
+			<!-- end of container -->
+		</div>
+
+		<!-- end of cards-1 -->
+		<!-- end of features -->
+
+		<!-- Conclusion -->
+		<div id="download" class="basic-5">
+			<div class="container px-4 sm:px-8 lg:grid lg:grid-cols-2">
+				<div class="mb-16 lg:mb-0">
+					<img
+						src="landing/images/conclusion-smartphone.png"
+						alt="alternative" />
+				</div>
+				<div class="lg:mt-24 xl:mt-44 xl:ml-12">
+					<p class="mb-9 text-gray-800 text-3xl leading-10">
+						Penjadwalan ruangan kegiatan yang praktis, transparan, dan teratur.
+					</p>
+				</div>
+			</div>
+
+			<!-- end of container -->
+		</div>
+		<!-- end of basic-5 -->
+		<!-- end of conclusion -->
+
+		<!-- Footer -->
+		<div class="footer">
+			<div class="container px-4 sm:px-8">
+				<h4 class="mb-8 lg:max-w-3xl lg:mx-auto">
+					Seroom membantu civitas akademika mengelola pemakaian ruangan.
+					Hubungi tim kami di
+					<a
+						class="text-indigo-600 hover:text-gray-500"
+						href="mailto:itfakultasfarmasi@gmail.com">
+						itfakultasfarmasi@gmail.com
+					</a>
+				</h4>
+				<div class="social-container">
+					<span class="fa-stack">
+						<a href="#your-link">
+							<i class="fas fa-circle fa-stack-2x"></i>
+							<i class="fab fa-facebook-f fa-stack-1x"></i>
+						</a>
+					</span>
+					<span class="fa-stack">
+						<a href="#your-link">
+							<i class="fas fa-circle fa-stack-2x"></i>
+							<i class="fab fa-twitter fa-stack-1x"></i>
+						</a>
+					</span>
+					<span class="fa-stack">
+						<a href="#your-link">
+							<i class="fas fa-circle fa-stack-2x"></i>
+							<i class="fab fa-pinterest-p fa-stack-1x"></i>
+						</a>
+					</span>
+					<span class="fa-stack">
+						<a href="#your-link">
+							<i class="fas fa-circle fa-stack-2x"></i>
+							<i class="fab fa-instagram fa-stack-1x"></i>
+						</a>
+					</span>
+					<span class="fa-stack">
+						<a href="#your-link">
+							<i class="fas fa-circle fa-stack-2x"></i>
+							<i class="fab fa-youtube fa-stack-1x"></i>
+						</a>
+					</span>
+				</div>
+				<!-- end of social-container -->
+			</div>
+			<!-- end of container -->
+		</div>
+
+		<!-- end of footer -->
+		<!-- end of footer -->
+
+		<!-- Copyright -->
+		<div class="copyright">
+			<div class="container px-4 sm:px-8 lg:grid lg:grid-cols-3">
+				<ul class="mb-4 list-unstyled p-small">
+					{{/*
+					<li class="mb-2"><a href="article.html">Article Details</a></li>
+					<li class="mb-2"><a href="terms.html">Terms & Conditions</a></li>
+					<li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+					*/}}
+				</ul>
+				<p class="pb-2 p-small statement">
+					Copyright © <a class="no-underline">ICT Farmasi 2025</a>
+				</p>
+			</div>
+
+			<!-- end of container -->
+		</div>
+		<!-- end of copyright -->
+		<!-- end of copyright -->
+
+		<!-- Scripts -->
+		<script src="landing/js/jquery.min.js"></script>
+		<!-- jQuery for JavaScript plugins -->
+		<script src="landing/js/jquery.easing.min.js"></script>
+		<!-- jQuery Easing for smooth scrolling between anchors -->
+		<script src="landing/js/swiper.min.js"></script>
+		<!-- Swiper for image and text sliders -->
+		<script src="landing/js/jquery.magnific-popup.js"></script>
+		<!-- Magnific Popup for lightboxes -->
+		<script src="landing/js/scripts.js"></script>
+		<!-- Custom scripts -->
+	</body>
+</html>

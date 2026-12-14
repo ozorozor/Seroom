@@ -1,0 +1,32 @@
+services:
+  seroom-be:
+    build:
+      context: ./seroom-be
+      dockerfile: Dockerfile
+    env_file:
+      - ./seroom-be/app/.env
+    environment:
+      DB_HOST: host.docker.internal
+      HTTP_PORT: "3013"
+      CORS_ALLOW_ORIGINS: http://localhost:5010,http://127.0.0.1:5010
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3013:3013"
+    restart: unless-stopped
+
+  seroom-fe:
+    build:
+      context: ./seroom-fe
+      dockerfile: Dockerfile
+    env_file:
+      - ./seroom-fe/app/.env
+    environment:
+      APP_NAME: Seroom
+      APP_PORT: "5010"
+      SERVICE_API_URL: http://seroom-be:3013
+    depends_on:
+      - seroom-be
+    ports:
+      - "5010:5010"
+    restart: unless-stopped

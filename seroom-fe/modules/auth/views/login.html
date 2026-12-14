@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{ .Title }} - Seroom</title>
+		<link href="/assets/css/style.bundle.css" rel="stylesheet" />
+		<link href="/assets/plugins/global/plugins.bundle.css" rel="stylesheet" />
+	</head>
+	<body class="bg-light">
+		<main class="d-flex flex-column flex-root">
+			<div class="d-flex flex-column flex-lg-row flex-column-fluid">
+				<div class="d-flex flex-column flex-lg-row-fluid w-lg-50 p-10 order-2 order-lg-1">
+					<div class="d-flex flex-center flex-column flex-lg-row-fluid">
+						<div class="w-lg-500px p-10">
+							<a href="/" class="text-decoration-none">
+								<h1 class="text-dark fw-bold mb-3">Seroom</h1>
+							</a>
+							<p class="text-muted mb-8">Masuk untuk mengelola jadwal dan pemesanan ruangan.</p>
+							{{ if .Error }}
+							<div class="alert alert-danger" role="alert">{{ .Error }}</div>
+							{{ end }}
+							<form method="post" action="/login">
+								<div class="fv-row mb-8">
+									<label class="form-label fs-6 fw-bold text-dark" for="username">Username</label>
+									<input class="form-control form-control-lg form-control-solid" id="username" name="username" autocomplete="username" required />
+								</div>
+								<div class="fv-row mb-8">
+									<label class="form-label fs-6 fw-bold text-dark" for="password">Password</label>
+									<input class="form-control form-control-lg form-control-solid" id="password" type="password" name="password" autocomplete="current-password" required />
+								</div>
+								<button class="btn btn-lg btn-primary w-100" type="submit">Masuk</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>

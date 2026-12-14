@@ -1,0 +1,62 @@
+<div class="app-toolbar py-3 py-lg-6"><div class="app-container container-fluid"><h1 class="page-heading text-dark fw-bold fs-3 my-0">Ruang</h1></div></div>
+<div class="app-content flex-column-fluid">
+	<div class="app-container container-fluid">
+		{{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+		{{ if .Success }}<div class="alert alert-success">{{ .Success }}</div>{{ end }}
+		<div class="card mb-8">
+			<div class="card-header"><h2 class="card-title fw-bold">Tambah ruang</h2></div>
+			<div class="card-body">
+				<form method="post" action="/ruang/simpan" class="row g-4">
+					<div class="col-md-3"><label class="form-label">Nama ruang</label><input class="form-control" name="nama_ruang" required /></div>
+					<div class="col-md-2"><label class="form-label">Kode ruang</label><input class="form-control" name="kode_ruang" required /></div>
+					<div class="col-md-2"><label class="form-label">Gedung</label><input class="form-control" name="gedung" /></div>
+					<div class="col-md-1"><label class="form-label">Lantai</label><input class="form-control" type="number" min="0" name="lantai" /></div>
+					<div class="col-md-2"><label class="form-label">Kapasitas</label><input class="form-control" type="number" min="0" name="kapasitas" /></div>
+					<div class="col-md-2"><label class="form-label">Status</label><select class="form-select" name="status_ruang"><option>Aktif</option><option>Tidak Aktif</option><option>Maintenance</option></select></div>
+					<div class="col-md-3"><label class="form-label">Program studi</label><select class="form-select" name="id_prodi"><option value="">- Tidak ditentukan -</option>{{ range .Prodi }}<option value="{{ .ID }}">{{ .Nama }}</option>{{ end }}</select></div>
+					<div class="col-md-3"><label class="form-label">Fasilitas (JSON)</label><input class="form-control" name="fasilitas" placeholder='["Proyektor","AC"]' /></div>
+					<div class="col-md-4"><label class="form-label">Deskripsi</label><input class="form-control" name="deskripsi" /></div>
+					<div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary" type="submit">Tambah ruang</button></div>
+				</form>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header"><h2 class="card-title fw-bold">Daftar ruang</h2></div>
+			<div class="card-body table-responsive">
+				<table class="table align-middle table-row-dashed">
+					<thead><tr><th>Nama / kode</th><th>Gedung</th><th>Kapasitas</th><th>Status</th><th>Aksi</th></tr></thead>
+					<tbody>
+						{{ range .Rows }}
+						<tr>
+							<td><div class="fw-bold">{{ .Nama }}</div><div class="text-muted fs-7">{{ .Kode }}</div></td>
+							<td>{{ .Gedung }}{{ if .Lantai }}, lantai {{ .Lantai }}{{ end }}</td>
+							<td>{{ if .Kapasitas }}{{ .Kapasitas }} orang{{ end }}</td>
+							<td>{{ .Status }}</td>
+							<td>
+								{{ $room := . }}
+								<details>
+									<summary class="text-primary cursor-pointer">Edit</summary>
+									<form method="post" action="/ruang/simpan" class="row g-3 mt-2" style="min-width: 700px">
+										<input type="hidden" name="id" value="{{ .ID }}" />
+										<div class="col-md-3"><input class="form-control form-control-sm" name="nama_ruang" value="{{ .Nama }}" required /></div>
+										<div class="col-md-2"><input class="form-control form-control-sm" name="kode_ruang" value="{{ .Kode }}" required /></div>
+										<div class="col-md-2"><input class="form-control form-control-sm" name="gedung" value="{{ .Gedung }}" /></div>
+										<div class="col-md-1"><input class="form-control form-control-sm" type="number" min="0" name="lantai" value="{{ if .Lantai }}{{ .Lantai }}{{ end }}" /></div>
+										<div class="col-md-2"><input class="form-control form-control-sm" type="number" min="0" name="kapasitas" value="{{ if .Kapasitas }}{{ .Kapasitas }}{{ end }}" /></div>
+										<div class="col-md-2"><select class="form-select form-select-sm" name="status_ruang"><option {{ if eq .Status "Aktif" }}selected{{ end }}>Aktif</option><option {{ if eq .Status "Tidak Aktif" }}selected{{ end }}>Tidak Aktif</option><option {{ if eq .Status "Maintenance" }}selected{{ end }}>Maintenance</option></select></div>
+										<div class="col-md-3"><select class="form-select form-select-sm" name="id_prodi"><option value="">- Tidak ditentukan -</option>{{ range $.Prodi }}<option value="{{ .ID }}" {{ if eq .ID $room.IDProdi }}selected{{ end }}>{{ .Nama }}</option>{{ end }}</select></div>
+										<div class="col-md-4"><textarea class="form-control form-control-sm" name="fasilitas" placeholder='["Proyektor","AC"]'>{{ .Fasilitas }}</textarea></div>
+										<div class="col-md-3"><input class="form-control form-control-sm" name="deskripsi" value="{{ .Deskripsi }}" /></div>
+										<div class="col-md-2"><button class="btn btn-sm btn-primary" type="submit">Simpan</button></div>
+									</form>
+								</details>
+								<form method="post" action="/ruang/{{ .ID }}/hapus" onsubmit="return confirm('Nonaktifkan ruang ini?')" class="mt-2"><button class="btn btn-sm btn-light-danger" type="submit">Nonaktifkan</button></form>
+							</td>
+						</tr>
+						{{ else }}<tr><td colspan="5" class="text-center text-muted py-8">Belum ada ruang.</td></tr>{{ end }}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

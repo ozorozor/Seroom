@@ -1,0 +1,48 @@
+<div class="app-toolbar py-3 py-lg-6">
+	<div class="app-container container-fluid d-flex flex-stack">
+		<div><h1 class="page-heading text-dark fw-bold fs-3 my-0">Program Studi</h1></div>
+	</div>
+</div>
+<div class="app-content flex-column-fluid">
+	<div class="app-container container-fluid">
+		{{ if .Error }}<div class="alert alert-danger">{{ .Error }}</div>{{ end }}
+		{{ if .Success }}<div class="alert alert-success">{{ .Success }}</div>{{ end }}
+		<div class="card mb-8">
+			<div class="card-header"><h2 class="card-title fw-bold">Tambah program studi</h2></div>
+			<div class="card-body">
+				<form method="post" action="/program-studi/simpan" class="row g-4 align-items-end">
+					<div class="col-md-3"><label class="form-label">Kode</label><input class="form-control" name="kode_prodi" maxlength="20" required /></div>
+					<div class="col-md-6"><label class="form-label">Nama program studi</label><input class="form-control" name="nama_program_studi" maxlength="150" required /></div>
+					<div class="col-md-3"><button class="btn btn-primary" type="submit">Tambah</button></div>
+				</form>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header"><h2 class="card-title fw-bold">Daftar program studi</h2></div>
+			<div class="card-body table-responsive">
+				<table class="table align-middle table-row-dashed">
+					<thead><tr><th>Kode</th><th>Nama</th><th>Aksi</th></tr></thead>
+					<tbody>
+						{{ range .Rows }}
+						<tr>
+							<td><input form="prodi-{{ .ID }}" class="form-control form-control-sm" name="kode_prodi" value="{{ .Kode }}" required /></td>
+							<td><input form="prodi-{{ .ID }}" class="form-control form-control-sm" name="nama_program_studi" value="{{ .Nama }}" required /></td>
+							<td class="d-flex gap-2">
+									<form id="prodi-{{ .ID }}" method="post" action="/program-studi/simpan">
+										<input type="hidden" name="id" value="{{ .ID }}" />
+										<button class="btn btn-sm btn-light-primary" type="submit">Simpan</button>
+									</form>
+									<form method="post" action="/program-studi/{{ .ID }}/hapus" onsubmit="return confirm('Nonaktifkan program studi ini?')">
+										<button class="btn btn-sm btn-light-danger" type="submit">Nonaktifkan</button>
+									</form>
+							</td>
+						</tr>
+						{{ else }}
+						<tr><td colspan="3" class="text-center text-muted py-8">Belum ada data program studi.</td></tr>
+						{{ end }}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

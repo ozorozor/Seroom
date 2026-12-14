@@ -1,0 +1,22 @@
+# ============================================================
+# docker-compose-dev.yaml — PLACEHOLDER
+# TODO (magang): ganti nama service/container & port sesuai kebutuhan, lalu:
+#   docker compose -f docker-compose-dev.yaml up --build
+# ============================================================
+
+services:
+  seroom-fe-dev:                       # TODO (magang): nama service
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: seroom-fe-dev      # TODO (magang): nama container
+    working_dir: /app
+    volumes:
+      - ./:/app                 # source di-mount supaya air bisa hot reload
+    env_file:
+      - ./app/.env              # environment dari app/.env (bukan di-copy ke image)
+    ports:
+      - "isi_port_host:isi_port_container"   # TODO (magang): mis. "8080:8080"; port-container = APP_PORT di app/.env
+
+  # Frontend tidak mengakses database. Service PostgreSQL ada di
+  # seroom-be/docker-compose-dev.yaml.
