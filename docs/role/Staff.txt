@@ -1,0 +1,35 @@
+DOKUMENTASI ROLE STAFF - SEROOM
+================================
+
+1. Ringkasan
+Staff dapat melihat data master, ruang aktif, jadwal, dan dashboard. Staff juga dapat membatalkan
+jadwal yang aktif, tetapi Staff tidak dapat memesan ruang.
+
+2. Autentikasi
+POST /auth/login
+{"username":"<username_staff>","password":"<password>"}
+
+GET /auth/me
+POST /auth/logout
+
+3. Data yang Dapat Dilihat
+GET /master/program-studi
+GET /master/jenis-kegiatan
+GET /master/ruang
+GET /jadwal
+GET /dashboard/ruangan-hari-ini
+GET /dashboard/ruangan-live
+
+Hanya ruang berstatus Aktif yang ditampilkan oleh GET /master/ruang.
+
+4. Pembatalan Jadwal
+POST /jadwal/:id/batal
+{"alasan_pembatalan":"Perubahan operasional"}
+
+Staff dapat membatalkan jadwal apa pun yang berstatus Disetujui selama waktu selesai jadwal
+belum lewat. Staff tidak dibatasi pemilik jadwal.
+
+5. Akses Tidak Dimiliki
+- Tidak dapat membuat booking: POST /jadwal
+- Tidak dapat mengelola user.
+- Tidak dapat membuat, mengubah, atau menonaktifkan data master.

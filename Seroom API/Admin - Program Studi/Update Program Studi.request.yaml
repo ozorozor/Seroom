@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/master/program-studi/{{prodiId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "kode_prodi": "TI",
+      "nama_program_studi": "Teknik Informatika"
+    }
+order: 3000

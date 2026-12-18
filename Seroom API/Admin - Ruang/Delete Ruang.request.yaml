@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/master/ruang/{{ruangId}}"
+method: DELETE
+order: 4000

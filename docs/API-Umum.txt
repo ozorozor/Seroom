@@ -1,0 +1,653 @@
+DOKUMENTASI API UMUM - SEROOM
+==============================
+
+BASE URL
+--------
+http://localhost:3013
+
+HEADER UMUM
+-----------
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Gunakan Authorization untuk seluruh endpoint kecuali:
+- GET /
+- GET /health
+- GET /readyz
+- POST /auth/login
+
+FORMAT RESPONS SUKSES
+---------------------
+{
+  "success": true,
+  "message": "Pesan hasil proses",
+  "data": {}
+}
+
+FORMAT RESPONS GAGAL
+--------------------
+{
+  "success": false,
+  "message": "Penjelasan kesalahan",
+  "data": null
+}
+
+Jika endpoint tidak mengembalikan data, nilai data adalah null.
+
+
+1. ENDPOINT PUBLIK
+==================
+
+GET /
+------
+Fungsi: Mengecek bahwa service aktif.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Service berjalan",
+  "data": null
+}
+
+GET /health
+-----------
+Fungsi: Mengecek proses service.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "status": "ok"
+}
+
+GET /readyz
+-----------
+Fungsi: Mengecek koneksi database.
+Request Body: Tidak ada.
+
+Contoh berhasil:
+{
+  "ready": true
+}
+
+Contoh gagal:
+{
+  "ready": false,
+  "error": "pesan koneksi database"
+}
+
+
+2. AUTENTIKASI
+==============
+
+POST /auth/login
+----------------
+Fungsi: Login dan mendapatkan token.
+Header: Content-Type: application/json
+Body JSON:
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Login berhasil",
+  "data": {
+    "token": "string-token",
+    "user": {
+      "id_user": "uuid-user",
+      "username": "admin",
+      "nama_lengkap": "Administrator",
+      "email": "",
+      "no_hp": "",
+      "role": "Admin"
+    }
+  }
+}
+
+Token berlaku 12 jam. Simpan token pada:
+Authorization: Bearer <token>
+
+GET /auth/me
+------------
+Fungsi: Melihat data user yang sedang login.
+Header: Authorization: Bearer <token>
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": {
+    "id_user": "uuid-user",
+    "username": "admin",
+    "nama_lengkap": "Administrator",
+    "email": "",
+    "no_hp": "",
+    "role": "Admin"
+  }
+}
+
+POST /auth/logout
+-----------------
+Fungsi: Logout secara aplikasi; backend mengembalikan pesan sukses.
+Header: Authorization: Bearer <token>
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Logout berhasil",
+  "data": null
+}
+
+
+3. MANAJEMEN USER
+=================
+Akses: Admin
+
+GET /users/
+-----------
+Fungsi: Melihat seluruh user aktif.
+Header: Authorization: Bearer <token>
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "id_user": "uuid-user",
+      "username": "dosen1",
+      "nama_lengkap": "Dosen Satu",
+      "email": "dosen@example.com",
+      "no_hp": "081234567890",
+      "role": "Dosen"
+    }
+  ]
+}
+
+POST /users/
+------------
+Fungsi: Membuat user baru.
+Header:
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Body JSON:
+{
+  "username": "dosen1",
+  "password": "password123",
+  "nama_lengkap": "Dosen Satu",
+  "email": "dosen@example.com",
+  "no_hp": "081234567890",
+  "role": "Dosen"
+}
+
+Catatan:
+- password: minimal 8, maksimal 72 karakter/byte.
+- role valid: Admin, Dosen, Mahasiswa, Staff.
+- username maksimal 50 karakter.
+- nama_lengkap maksimal 150 karakter.
+
+Contoh hasil 201:
+{
+  "success": true,
+  "message": "User berhasil dibuat",
+  "data": {
+    "id_user": "uuid-user-baru",
+    "username": "dosen1",
+    "nama_lengkap": "Dosen Satu",
+    "email": "dosen@example.com",
+    "no_hp": "081234567890",
+    "role": "Dosen"
+  }
+}
+
+PUT /users/:id
+--------------
+Fungsi: Mengubah user.
+Parameter path: id = UUID user.
+Body JSON:
+{
+  "username": "dosen1",
+  "password": "",
+  "nama_lengkap": "Dosen Satu",
+  "email": "dosen@example.com",
+  "no_hp": "081234567890",
+  "role": "Dosen"
+}
+
+Jika password dikosongkan, password lama tetap dipakai. Untuk mengganti password,
+isi password minimal 8 karakter.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "User berhasil diperbarui",
+  "data": null
+}
+
+DELETE /users/:id
+-----------------
+Fungsi: Menonaktifkan user.
+Parameter path: id = UUID user.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "User berhasil dinonaktifkan",
+  "data": null
+}
+
+
+4. PROGRAM STUDI
+================
+
+GET /master/program-studi
+-------------------------
+Akses: Semua role yang login.
+Header: Authorization: Bearer <token>
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "id_prodi": "uuid-prodi",
+      "kode_prodi": "TI",
+      "nama_program_studi": "Teknik Informatika"
+    }
+  ]
+}
+
+POST /master/program-studi
+--------------------------
+Akses: Admin.
+Body JSON:
+{
+  "kode_prodi": "TI",
+  "nama_program_studi": "Teknik Informatika"
+}
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Program studi berhasil dibuat",
+  "data": {
+    "id_prodi": "uuid-prodi-baru",
+    "kode_prodi": "TI",
+    "nama_program_studi": "Teknik Informatika"
+  }
+}
+
+PUT /master/program-studi/:id
+-----------------------------
+Akses: Admin.
+Parameter path: id = UUID program studi.
+Body JSON:
+{
+  "kode_prodi": "TI",
+  "nama_program_studi": "Teknik Informatika"
+}
+
+DELETE /master/program-studi/:id
+--------------------------------
+Akses: Admin.
+Parameter path: id = UUID program studi.
+Request Body: Tidak ada.
+
+
+5. JENIS KEGIATAN
+=================
+
+GET /master/jenis-kegiatan
+--------------------------
+Akses: Semua role yang login.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "id_jenis_kegiatan": "uuid-jenis",
+      "nama_jenis_kegiatan": "Kuliah",
+      "deskripsi": "Kegiatan perkuliahan"
+    }
+  ]
+}
+
+POST /master/jenis-kegiatan
+---------------------------
+Akses: Admin.
+Body JSON:
+{
+  "nama_jenis_kegiatan": "Kuliah",
+  "deskripsi": "Kegiatan perkuliahan"
+}
+
+PUT /master/jenis-kegiatan/:id
+------------------------------
+Akses: Admin.
+Parameter path: id = UUID jenis kegiatan.
+Body JSON:
+{
+  "nama_jenis_kegiatan": "Kuliah",
+  "deskripsi": "Kegiatan perkuliahan"
+}
+
+DELETE /master/jenis-kegiatan/:id
+---------------------------------
+Akses: Admin.
+Parameter path: id = UUID jenis kegiatan.
+Request Body: Tidak ada.
+
+
+6. RUANG
+========
+
+GET /master/ruang
+-----------------
+Akses: Semua role yang login.
+Request Body: Tidak ada.
+
+Admin menerima seluruh ruang. Role lain hanya menerima ruang berstatus Aktif.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "id_ruang": "uuid-ruang",
+      "nama_ruang": "Lab Komputer 1",
+      "kode_ruang": "LAB-KOMP-1",
+      "gedung": "Gedung A",
+      "lantai": 2,
+      "kapasitas": 40,
+      "fasilitas": {
+        "wifi": true,
+        "proyektor": true,
+        "komputer": 40
+      },
+      "deskripsi": "Laboratorium komputer",
+      "status_ruang": "Aktif",
+      "id_prodi": "uuid-prodi"
+    }
+  ]
+}
+
+POST /master/ruang
+------------------
+Akses: Admin.
+Body JSON:
+{
+  "nama_ruang": "Lab Komputer 1",
+  "kode_ruang": "LAB-KOMP-1",
+  "gedung": "Gedung A",
+  "lantai": 2,
+  "kapasitas": 40,
+  "fasilitas": {
+    "wifi": true,
+    "proyektor": true,
+    "komputer": 40
+  },
+  "deskripsi": "Laboratorium komputer",
+  "status_ruang": "Aktif",
+  "id_prodi": "uuid-prodi"
+}
+
+Catatan:
+- status_ruang valid: Aktif, Tidak Aktif, Maintenance.
+- lantai dan kapasitas tidak boleh negatif.
+- fasilitas harus berupa JSON object/array yang valid.
+- id_prodi dapat dikosongkan menjadi "".
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Ruang berhasil dibuat",
+  "data": {
+    "id_ruang": "uuid-ruang-baru",
+    "nama_ruang": "Lab Komputer 1",
+    "kode_ruang": "LAB-KOMP-1",
+    "gedung": "Gedung A",
+    "lantai": 2,
+    "kapasitas": 40,
+    "fasilitas": {
+      "wifi": true,
+      "proyektor": true,
+      "komputer": 40
+    },
+    "deskripsi": "Laboratorium komputer",
+    "status_ruang": "Aktif",
+    "id_prodi": "uuid-prodi"
+  }
+}
+
+PUT /master/ruang/:id
+---------------------
+Akses: Admin.
+Parameter path: id = UUID ruang.
+Gunakan format JSON yang sama dengan POST /master/ruang.
+
+DELETE /master/ruang/:id
+------------------------
+Akses: Admin.
+Parameter path: id = UUID ruang.
+Request Body: Tidak ada.
+
+
+7. JADWAL
+==========
+
+GET /jadwal
+------------
+Akses: Semua role yang login.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "id_jadwal_kegiatan": "uuid-jadwal",
+      "id_ruang": "uuid-ruang",
+      "nama_ruang": "Lab Komputer 1",
+      "id_jenis_kegiatan": "uuid-jenis",
+      "nama_jenis_kegiatan": "Kuliah",
+      "nama_kegiatan": "Kuliah Pengganti",
+      "jumlah_peserta": 35,
+      "deskripsi": "Kuliah tambahan",
+      "peminjam": "Nama Dosen",
+      "no_hp_peminjam": "081234567890",
+      "jenis_peminjam": "Dosen",
+      "id_prodi": "uuid-prodi",
+      "id_user_peminjam": "uuid-user",
+      "waktu_mulai": "2026-12-15T09:00:00",
+      "waktu_selesai": "2026-12-15T11:00:00",
+      "status_jadwal": "Disetujui",
+      "alasan_pembatalan": ""
+    }
+  ]
+}
+
+POST /jadwal
+------------
+Akses: Admin, Dosen, Mahasiswa.
+
+Header:
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Format untuk Admin:
+{
+  "id_ruang": "uuid-ruang",
+  "id_jenis_kegiatan": "uuid-jenis",
+  "nama_kegiatan": "Rapat Unit",
+  "jumlah_peserta": 20,
+  "deskripsi": "Rapat koordinasi",
+  "peminjam": "Unit Akademik",
+  "no_hp_peminjam": "081234567890",
+  "jenis_peminjam": "Unit Kerja",
+  "id_prodi": "",
+  "waktu_mulai": "2026-12-15T09:00:00",
+  "waktu_selesai": "2026-12-15T11:00:00"
+}
+
+Format untuk Dosen/Mahasiswa:
+{
+  "id_ruang": "uuid-ruang",
+  "id_jenis_kegiatan": "uuid-jenis",
+  "nama_kegiatan": "Kegiatan Akademik",
+  "jumlah_peserta": 35,
+  "deskripsi": "Kegiatan tambahan",
+  "peminjam": "",
+  "no_hp_peminjam": "",
+  "jenis_peminjam": "",
+  "id_prodi": "uuid-prodi",
+  "waktu_mulai": "2026-12-15T13:00:00",
+  "waktu_selesai": "2026-12-15T15:00:00"
+}
+
+Catatan:
+- waktu_mulai dan waktu_selesai format lokal Asia/Jakarta: YYYY-MM-DDTHH:mm:ss.
+- RFC3339 seperti 2026-12-15T13:00:00+07:00 juga dapat diterima.
+- waktu_mulai harus masa mendatang.
+- waktu_selesai harus setelah waktu_mulai.
+- Admin hanya menerima jenis_peminjam Unit Kerja atau Eksternal.
+- Nama peminjam untuk Dosen/Mahasiswa diambil otomatis dari akun login.
+- jumlah_peserta optional dan tidak boleh negatif.
+- Booking berhasil langsung berstatus Disetujui jika ruangan tersedia.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Booking berhasil disetujui",
+  "data": null
+}
+
+POST /jadwal/:id/batal
+----------------------
+Akses: Admin, Staff, Dosen, Mahasiswa.
+Parameter path: id = UUID jadwal.
+Body JSON:
+{
+  "alasan_pembatalan": "Ada perubahan jadwal"
+}
+
+alasan_pembatalan wajib diisi.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Jadwal berhasil dibatalkan",
+  "data": null
+}
+
+
+8. DASHBOARD
+============
+
+GET /dashboard/ruangan-hari-ini
+-------------------------------
+Akses: Semua role yang login.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "nama_ruang": "Lab Komputer 1",
+      "nama_kegiatan": "Kuliah Pengganti",
+      "nama_jenis_kegiatan": "Kuliah",
+      "peminjam": "Nama Dosen",
+      "waktu_mulai": "09:00",
+      "waktu_selesai": "11:00"
+    }
+  ]
+}
+
+GET /dashboard/ruangan-live
+---------------------------
+Akses: Semua role yang login.
+Request Body: Tidak ada.
+
+Contoh hasil:
+{
+  "success": true,
+  "message": "Success",
+  "data": [
+    {
+      "id_ruang": "uuid-ruang",
+      "nama_ruang": "Lab Komputer 1",
+      "gedung": "Gedung A",
+      "lantai": 2,
+      "nama_kegiatan": "",
+      "nama_jenis_kegiatan": "",
+      "peminjam": "",
+      "waktu_mulai": "",
+      "waktu_selesai": "",
+      "status_sekarang": "Kosong"
+    }
+  ]
+}
+
+Nilai status_sekarang:
+- Kosong
+- Terpakai
+
+
+9. MATRIKS AKSES
+================
+
+Endpoint                         Admin   Staff   Dosen   Mahasiswa
+POST /auth/login                  Ya      Ya      Ya      Ya
+GET /auth/me                     Ya      Ya      Ya      Ya
+POST /auth/logout                Ya      Ya      Ya      Ya
+GET /users/                      Ya      Tidak  Tidak   Tidak
+POST/PUT/DELETE /users/:id       Ya      Tidak  Tidak   Tidak
+GET /master/*                    Ya      Ya      Ya      Ya
+POST/PUT/DELETE master/*         Ya      Tidak  Tidak   Tidak
+GET /jadwal                      Ya      Ya      Ya      Ya
+POST /jadwal                     Ya      Tidak  Ya      Ya
+POST /jadwal/:id/batal           Ya      Ya      Milik sendiri  Milik sendiri
+GET /dashboard/*                 Ya      Ya      Ya      Ya
+
+
+10. KODE STATUS HTTP
+====================
+200 OK
+201 Created
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+409 Conflict
+500 Internal Server Error
+503 Service Unavailable
+
+
+11. CONTOH ALUR PENGGUNAAN POSTMAN
+==================================
+
+1. Import Seroom.postman_collection.json ke Postman.
+2. Jalankan POST /auth/login.
+3. Isi username dan password pada tab Body -> raw -> JSON.
+4. Klik Send.
+5. Token disimpan otomatis ke variabel {{token}}.
+6. Jalankan endpoint lain yang memerlukan autentikasi.
+7. Header Authorization akan terisi otomatis sebagai Bearer {{token}}.
+8. Untuk endpoint dengan parameter :id, isi nilai variabel userId, prodiId,
+   jenisKegiatanId, ruangId, atau jadwalId.

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/jadwal/{{jadwalId}}/batal"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "alasan_pembatalan": "Ada perubahan jadwal"
+    }
+order: 4000

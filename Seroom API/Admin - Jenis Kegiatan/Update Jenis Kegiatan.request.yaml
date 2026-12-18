@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/master/jenis-kegiatan/{{jenisKegiatanId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nama_jenis_kegiatan": "Kuliah",
+      "deskripsi": "Kegiatan perkuliahan"
+    }
+order: 3000

@@ -1,0 +1,95 @@
+DOKUMENTASI ROLE ADMIN - SEROOM
+================================
+
+1. Ringkasan
+Admin dapat mengelola akun, data master, ruang, dan jadwal. Semua endpoint berikut membutuhkan
+Authorization: Bearer <token>, kecuali endpoint login dan health/public yang disebutkan.
+
+2. Autentikasi
+POST /auth/login
+Body:
+{"username":"<username_admin>","password":"<password>"}
+
+GET /auth/me
+POST /auth/logout
+
+3. Manajemen User
+GET /users/
+POST /users/
+Body wajib: username, password, nama_lengkap, role.
+role yang valid: Admin, Dosen, Mahasiswa, Staff
+Contoh:
+{"username":"dosen1","password":"password123","nama_lengkap":"Dosen Satu","email":"","no_hp":"","role":"Dosen"}
+
+PUT /users/:id
+Body: username, nama_lengkap, email, no_hp, role, password opsional.
+Password lama tetap dipakai jika password dikosongkan.
+
+DELETE /users/:id
+Menonaktifkan user. Akun yang sedang login dan administrator aktif terakhir tidak dapat dinonaktifkan.
+
+4. Program Studi
+GET /master/program-studi
+POST /master/program-studi
+Body: {"kode_prodi":"TI","nama_program_studi":"Teknik Informatika"}
+PUT /master/program-studi/:id
+DELETE /master/program-studi/:id
+
+5. Jenis Kegiatan
+GET /master/jenis-kegiatan
+POST /master/jenis-kegiatan
+{"nama_jenis_kegiatan":"Kuliah","deskripsi":"Kegiatan perkuliahan"}
+PUT /master/jenis-kegiatan/:id
+DELETE /master/jenis-kegiatan/:id
+
+6. Ruang
+GET /master/ruang
+Admin melihat semua ruang, termasuk status Tidak Aktif dan Maintenance.
+POST /master/ruang
+{
+  "nama_ruang":"Lab Komputer 1",
+  "kode_ruang":"LAB-KOMP-1",
+  "gedung":"Gedung A",
+  "lantai":2,
+  "kapasitas":40,
+  "fasilitas":{"wifi":true,"proyektor":true,"komputer":40},
+  "deskripsi":"Laboratorium komputer",
+  "status_ruang":"Aktif",
+  "id_prodi":"<uuid-prodi>"
+}
+status_ruang: Aktif | Tidak Aktif | Maintenance
+PUT /master/ruang/:id
+DELETE /master/ruang/:id
+
+7. Jadwal
+GET /jadwal
+
+POST /jadwal
+Admin dapat booking atas nama Unit Kerja atau Eksternal.
+{
+  "id_ruang":"<uuid-ruang>",
+  "id_jenis_kegiatan":"<uuid-jenis-kegiatan>",
+  "nama_kegiatan":"Rapat Unit",
+  "jumlah_peserta":20,
+  "deskripsi":"Rapat koordinasi",
+  "peminjam":"Unit Akademik",
+  "no_hp_peminjam":"081234567890",
+  "jenis_peminjam":"Unit Kerja",
+  "id_prodi":"",
+  "waktu_mulai":"2026-12-15T09:00:00",
+  "waktu_selesai":"2026-12-15T11:00:00"
+}
+jenis_peminjam: Unit Kerja | Eksternal
+
+POST /jadwal/:id/batal
+{"alasan_pembatalan":"Ada perubahan jadwal"}
+Admin dapat membatalkan jadwal Disetujui yang belum berakhir.
+
+8. Dashboard
+GET /dashboard/ruangan-hari-ini
+GET /dashboard/ruangan-live
+
+9. Endpoint Publik
+GET /
+GET /health
+GET /readyz

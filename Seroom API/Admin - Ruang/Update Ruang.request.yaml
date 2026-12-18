@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/master/ruang/{{ruangId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nama_ruang": "Lab Komputer 1",
+      "kode_ruang": "LAB-KOMP-1",
+      "gedung": "Gedung A",
+      "lantai": 2,
+      "kapasitas": 40,
+      "fasilitas": {"wifi": true, "proyektor": true, "komputer": 40},
+      "deskripsi": "Laboratorium komputer",
+      "status_ruang": "Aktif",
+      "id_prodi": "{{prodiId}}"
+    }
+order: 3000

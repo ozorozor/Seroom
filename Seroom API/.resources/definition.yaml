@@ -1,0 +1,16 @@
+$kind: collection
+description: Koleksi API Seroom. Jalankan Login dahulu lalu token disimpan otomatis ke variabel token.
+variables:
+  baseUrl: http://localhost:3013
+  token: ""
+  userId: ""
+  prodiId: ""
+  jenisKegiatanId: ""
+  ruangId: ""
+  jadwalId: ""
+auth:
+  - id: facf03ee-daf6-4289-836b-adf5dfe793b6
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

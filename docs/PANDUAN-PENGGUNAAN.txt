@@ -1,0 +1,212 @@
+PANDUAN PENGGUNAAN SISTEM SE-ROOM
+==================================
+
+DOKUMENTASI STEP BY STEP UNTUK MICROSOFT WORD
+
+1. HALAMAN HOMEPAGE
+--------------------
+Gambar: docs/screenshots/01-homepage.png
+
+Langkah:
+1. Buka browser.
+2. Ketik alamat aplikasi, misalnya http://localhost:5010.
+3. Sistem menampilkan halaman Homepage Se-Room.
+
+Penjelasan layar:
+- Bagian atas menampilkan judul dan deskripsi Se-Room.
+- Menu Home digunakan untuk kembali ke halaman utama.
+- Menu Masuk digunakan untuk membuka halaman login.
+- Bagian fitur menjelaskan pemesanan ruang, status live, dan pembagian role.
+- Bagian bawah berisi informasi kontak dan copyright.
+
+2. MEMBUKA HALAMAN LOGIN
+------------------------
+Gambar: docs/screenshots/02-login.png
+
+Langkah:
+1. Pada Homepage, klik tombol atau menu Masuk.
+2. Sistem membuka halaman login.
+3. Pastikan halaman menampilkan kolom Username dan Password.
+
+Penjelasan layar:
+- Kolom Username untuk memasukkan nama pengguna.
+- Kolom Password untuk memasukkan kata sandi.
+- Tombol Masuk digunakan untuk mengirim data login.
+- Link judul Seroom dapat digunakan untuk kembali ke Homepage.
+
+Gambar login yang sudah diisi:
+docs/screenshots/03-login-diisi.png
+
+3. LOGIN KE SISTEM
+------------------
+Langkah:
+1. Isi Username dengan akun yang telah diberikan administrator.
+2. Isi Password sesuai akun.
+3. Klik tombol Masuk.
+4. Jika benar, sistem membuka Dashboard.
+5. Jika salah, sistem menampilkan pesan kesalahan dan pengguna tetap berada di halaman login.
+
+Catatan:
+- Akun yang aktif dapat memiliki role Admin, Staff, Dosen, atau Mahasiswa.
+- Hak menu dan tombol dipilih otomatis berdasarkan role.
+
+4. DASHBOARD
+------------
+Gambar: docs/screenshots/04-dashboard-admin.png
+
+Langkah:
+1. Setelah login, sistem menampilkan halaman Dashboard.
+2. Perhatikan bagian Status ruang live.
+3. Perhatikan tabel Ruangan terpakai hari ini.
+4. Role Admin, Dosen, dan Mahasiswa dapat klik Booking ruangan.
+
+Penjelasan layar:
+- Status Terpakai berarti ruangan sedang digunakan pada waktu saat ini.
+- Status Kosong berarti ruangan tidak sedang digunakan pada waktu saat ini.
+- Tabel hari ini menampilkan jadwal yang disetujui pada tanggal berjalan.
+- Sidebar digunakan untuk berpindah antara Dashboard, Jadwal, Booking Ruang, dan Data Master.
+
+5. BOOKING RUANGAN
+------------------
+Gambar: docs/screenshots/05-booking-admin.png
+
+Langkah Admin:
+1. Klik menu Booking Ruang atau tombol Booking ruangan.
+2. Isi Nama kegiatan.
+3. Pilih Jenis kegiatan.
+4. Pilih Ruang aktif.
+5. Pilih Program studi jika diperlukan.
+6. Isi Waktu mulai.
+7. Isi Waktu selesai.
+8. Isi Jumlah peserta.
+9. Pilih Jenis peminjam.
+10. Isi Nama peminjam.
+11. Isi No. HP peminjam.
+12. Isi Deskripsi jika diperlukan.
+13. Klik Simpan booking.
+
+Langkah Dosen atau Mahasiswa:
+1. Klik menu Booking Ruang.
+2. Isi Nama kegiatan, Jenis kegiatan, Ruang, Program studi, Waktu mulai, Waktu selesai,
+   Jumlah peserta, dan Deskripsi.
+3. Nama dan jenis peminjam diambil otomatis dari akun login.
+4. Klik Simpan booking.
+
+Pengecekan penting:
+- Waktu mulai harus di masa mendatang.
+- Waktu selesai harus setelah waktu mulai.
+- Ruang harus berstatus Aktif.
+- Jadwal tidak boleh bentrok dengan jadwal lain.
+- Jika berhasil, sistem menampilkan pesan "Booking berhasil disetujui".
+
+Catatan:
+Staff tidak memiliki akses untuk membuat booking.
+
+6. MELIHAT DAN MEMBATALKAN JADWAL
+---------------------------------
+Gambar: docs/screenshots/08-jadwal-admin.png
+
+Langkah:
+1. Klik menu Jadwal.
+2. Sistem menampilkan daftar jadwal.
+3. Pilih jadwal yang ingin dibatalkan.
+4. Klik tombol pembatalan pada kolom Aksi.
+5. Isi alasan pembatalan.
+6. Konfirmasikan proses pembatalan.
+
+Aturan pembatalan:
+- Admin dan Staff dapat membatalkan jadwal yang Disetujui sebelum waktu selesai.
+- Dosen dan Mahasiswa hanya dapat membatalkan jadwal miliknya sendiri.
+- Jadwal yang sudah lewat atau sudah dibatalkan tidak dapat dibatalkan kembali.
+
+7. MENGELOLA PENGGUNA (ADMIN)
+-----------------------------
+Gambar: docs/screenshots/06-users-admin.png
+
+Langkah menambah pengguna:
+1. Login sebagai Admin.
+2. Klik Data Master, lalu pilih Pengguna.
+3. Klik tombol tambah atau fitur Create pada halaman Pengguna.
+4. Isi Username, Password, Nama lengkap, Email, No. HP, dan Role.
+5. Pilih role: Admin, Dosen, Mahasiswa, atau Staff.
+6. Simpan data pengguna.
+
+Langkah mengubah atau menonaktifkan pengguna:
+1. Buka halaman Pengguna.
+2. Pilih pengguna yang akan diubah atau dinonaktifkan.
+3. Ubah data yang diperlukan lalu simpan.
+4. Untuk menonaktifkan, pilih fitur hapus/nonaktifkan.
+5. Akun yang sedang login tidak dapat dinonaktifkan.
+6. Administrator aktif terakhir tidak dapat dinonaktifkan.
+
+8. MENGELOLA RUANG (ADMIN)
+--------------------------
+Gambar: docs/screenshots/07-ruang-admin.png
+
+Langkah menambah ruang:
+1. Login sebagai Admin.
+2. Klik Data Master, lalu pilih Ruang.
+3. Klik tambah ruang.
+4. Isi nama ruang, kode ruang, gedung, lantai, kapasitas, fasilitas, deskripsi,
+   status ruang, dan program studi.
+5. Pilih status: Aktif, Tidak Aktif, atau Maintenance.
+6. Klik simpan.
+
+Langkah mengubah ruang:
+1. Buka daftar Ruang.
+2. Klik Edit pada ruang yang dipilih.
+3. Ubah data.
+4. Klik simpan.
+
+Langkah menonaktifkan ruang:
+1. Klik fitur hapus/nonaktifkan pada ruang yang dipilih.
+2. Sistem menandai ruang tidak aktif tanpa menghapus riwayat data.
+
+9. MENGELOLA PROGRAM STUDI DAN JENIS KEGIATAN (ADMIN)
+-----------------------------------------------------
+Langkah Program Studi:
+1. Klik Data Master.
+2. Pilih Program Studi.
+3. Klik tambah untuk membuat data baru.
+4. Isi kode dan nama program studi.
+5. Simpan, ubah, atau nonaktifkan data melalui tombol pada tabel.
+
+Langkah Jenis Kegiatan:
+1. Klik Data Master.
+2. Pilih Jenis Kegiatan.
+3. Isi nama dan deskripsi jenis kegiatan.
+4. Simpan, ubah, atau nonaktifkan data melalui tombol pada tabel.
+
+10. LOGOUT
+----------
+Langkah:
+1. Klik menu profil atau foto pengguna di bagian atas.
+2. Pilih Logout.
+3. Sistem mengakhiri sesi dan menampilkan halaman login atau homepage.
+
+11. PEMBEDA AKSES ROLE
+----------------------
+Admin:
+- Mengelola pengguna.
+- Mengelola program studi, jenis kegiatan, dan ruang.
+- Melihat seluruh ruang.
+- Memesan ruang atas nama Unit Kerja atau Eksternal.
+- Membatalkan jadwal aktif.
+
+Staff:
+- Melihat jadwal dan dashboard.
+- Membatalkan jadwal aktif.
+- Tidak dapat memesan ruang.
+- Tidak dapat mengelola data master dan pengguna.
+
+Dosen:
+- Melihat jadwal dan dashboard.
+- Memesan ruang atas nama akun Dosen.
+- Membatalkan jadwal miliknya sendiri.
+- Tidak dapat mengelola data master atau pengguna.
+
+Mahasiswa:
+- Melihat jadwal dan dashboard.
+- Memesan ruang atas nama akun Mahasiswa.
+- Membatalkan jadwal miliknya sendiri.
+- Tidak dapat mengelola data master atau pengguna.

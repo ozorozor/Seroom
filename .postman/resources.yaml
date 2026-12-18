@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: 84994f2b-5c9b-40a2-8798-8fefd947486a
+
+localResources:
+  collections:
+    - ../Seroom API
+  specs: []
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../Seroom API: a57eb2dd-64b2-4f7f-8b7a-4df2aa45a9ed

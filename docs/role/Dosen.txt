@@ -1,0 +1,60 @@
+DOKUMENTASI ROLE DOSEN - SEROOM
+================================
+
+1. Ringkasan
+Dosen dapat melihat data master, ruang aktif, jadwal, dashboard, memesan ruang, dan membatalkan
+jadwal miliknya sendiri. Semua endpoint memerlukan Authorization: Bearer <token>.
+
+2. Autentikasi
+POST /auth/login
+{"username":"<username_dosen>","password":"<password>"}
+
+GET /auth/me
+POST /auth/logout
+
+3. Data yang Dapat Dilihat
+GET /master/program-studi
+GET /master/jenis-kegiatan
+GET /master/ruang
+GET /jadwal
+GET /dashboard/ruangan-hari-ini
+GET /dashboard/ruangan-live
+
+Hanya ruang berstatus Aktif yang ditampilkan oleh GET /master/ruang.
+
+4. Pemesanan Ruang
+POST /jadwal
+Kirim sebagai Dosen. Nama peminjam, nomor HP, jenis peminjam, dan id_user_peminjam diambil
+otomatis dari akun yang login. Peminjam tidak perlu diisi manual.
+
+{
+  "id_ruang":"<uuid-ruang>",
+  "id_jenis_kegiatan":"<uuid-jenis-kegiatan>",
+  "nama_kegiatan":"Kuliah Pengganti",
+  "jumlah_peserta":35,
+  "deskripsi":"Kuliah tambahan",
+  "peminjam":"",
+  "no_hp_peminjam":"",
+  "jenis_peminjam":"",
+  "id_prodi":"<uuid-prodi>",
+  "waktu_mulai":"2026-12-15T09:00:00",
+  "waktu_selesai":"2026-12-15T11:00:00"
+}
+
+Aturan:
+- Waktu mulai harus di masa mendatang.
+- Waktu selesai harus setelah waktu mulai.
+- Ruang harus Aktif.
+- Tidak boleh bentrok dengan jadwal yang Disetujui.
+- Jumlah peserta tidak boleh negatif.
+
+5. Pembatalan Jadwal
+POST /jadwal/:id/batal
+{"alasan_pembatalan":"Dosen berhalangan hadir"}
+
+Dosen hanya dapat membatalkan jadwal miliknya yang statusnya Disetujui dan waktu mulainya
+belum lewat.
+
+6. Akses Tidak Dimiliki
+Dosen tidak dapat membuat, mengubah, atau menonaktifkan user dan data master. Dosen tidak dapat
+membatalkan jadwal milik pengguna lain.

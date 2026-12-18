@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/master/program-studi/{{prodiId}}"
+method: DELETE
+order: 4000

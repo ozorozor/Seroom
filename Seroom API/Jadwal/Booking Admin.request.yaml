@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/jadwal"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "id_ruang": "{{ruangId}}",
+      "id_jenis_kegiatan": "{{jenisKegiatanId}}",
+      "nama_kegiatan": "Rapat Unit",
+      "jumlah_peserta": 20,
+      "deskripsi": "Rapat koordinasi",
+      "peminjam": "Unit Akademik",
+      "no_hp_peminjam": "081234567890",
+      "jenis_peminjam": "Unit Kerja",
+      "id_prodi": "",
+      "waktu_mulai": "2026-12-15T09:00:00",
+      "waktu_selesai": "2026-12-15T11:00:00"
+    }
+order: 2000
